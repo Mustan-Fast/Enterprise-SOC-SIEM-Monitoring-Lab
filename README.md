@@ -2,10 +2,6 @@
 
 
 
-
-\
-
-
 A practical **Security Operations Center (SOC) and Security Information and Event Management (SIEM) home lab** built using Wazuh.
 
 This project demonstrates the deployment and configuration of a centralized SIEM environment, integration of Linux and Windows endpoints, security event monitoring, custom detection rules, alert analysis, and practical security investigations.
