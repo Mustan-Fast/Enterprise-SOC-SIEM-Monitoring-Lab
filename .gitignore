@@ -1,0 +1,9 @@
+# Original/private configuration files
+configs/*-original.conf
+configs/*-original.yml
+
+# Sensitive files and credentials
+*.pem
+*.key
+.env
+.env.*

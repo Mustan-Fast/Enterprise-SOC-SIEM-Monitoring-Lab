@@ -1,0 +1,57 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+  
+
+</group>
+
+
+
+<group name="local,windows,privilege_escalation,">
+
+  <rule id="100102" level="15">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">4732</field>
+    <match>Administrators</match>
+    <description>CRITICAL: A user was added to the local Administrators security group. Possible unauthorized privilege escalation.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,privilege_escalation,account_manipulation,</group>
+  </rule>
+
+</group>
+
+
+
+<group name="local,windows,persistence,">
+
+  <rule id="100104" level="12">
+    <if_sid>61138</if_sid>
+    <field name="win.eventdata.serviceName">SOC_Lab_Service</field>
+    <description>HIGH: New Windows service SOC_Lab_Service installed. Investigate possible service-based persistence.</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,persistence,service_installation,</group>
+  </rule>
+
+</group>
+
+
+
+
